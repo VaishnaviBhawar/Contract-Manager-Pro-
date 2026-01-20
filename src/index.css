@@ -1,0 +1,120 @@
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: #f7f8fc;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(90deg, #6a11cb, #2575fc);
+  padding: 10px 20px;
+  border-radius: 12px;
+  color: white;
+}
+
+.navbar .logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.navbar .nav-buttons button {
+  background: transparent;
+  border: 2px solid white;
+  padding: 8px 16px;
+  margin-left: 10px;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.navbar .nav-buttons button:hover {
+  background-color: white;
+  color: #2575fc;
+  transform: scale(1.05);
+}
+
+.navbar .nav-buttons .active {
+  background-color: white;
+  color: #2575fc;
+}
+
+.dashboard-controls {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.dashboard-controls input,
+.dashboard-controls select {
+  padding: 10px;
+  border-radius: 8px;
+  border: 2px solid #2575fc;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.dashboard-controls input:focus,
+.dashboard-controls select:focus {
+  border-color: #6a11cb;
+  box-shadow: 0 0 8px rgba(0,0,0,0.1);
+}
+
+.contract-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.contract-card {
+  background: white;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.contract-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.contract-card img {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 10px;
+}
+
+.status {
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 8px;
+  color: white;
+}
+
+.status.created { background-color: #6c5ce7; }
+.status.approved { background-color: #00b894; }
+.status.sent { background-color: #fdcb6e; color: black; }
+.status.signed { background-color: #0984e3; }
+.status.locked { background-color: #d63031; }
+.status.revoked { background-color: #636e72; }
+
+@media screen and (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .navbar .nav-buttons button {
+    margin: 5px 0;
+  }
+  .dashboard-controls {
+    flex-direction: column;
+  }
+}
